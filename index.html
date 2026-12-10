@@ -169,11 +169,23 @@
     .footer-nav a:hover { color: #fff; }
 
     @media (max-width: 640px) {
-      .hero { padding: 2.5rem 0 3rem; }
+      .hero { padding: 2rem 0 2.5rem; }
+      .hero h1 { font-size: 1.65rem; }
+      .hero-sub { font-size: 0.95rem; }
+      .search-panel { padding: 1rem; margin: 0 0.5rem; }
       .search-form { flex-direction: column; }
       .search-form button { width: 100%; }
-      nav a { margin-left: 0.8rem; font-size: 0.88rem; }
-      .deals-grid { grid-template-columns: 1fr; }
+      .logo { font-size: 1.1rem; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+      .logo .motto { font-size: 0.75rem; }
+      nav a { margin-left: 0.6rem; font-size: 0.82rem; }
+      .deals-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .deal-card img { height: 160px; }
+      .category-header { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .richy-widget { bottom: 0.75rem; right: 0.75rem; }
+      .richy-launcher { min-width: 180px; padding: 0.6rem 0.8rem 0.6rem 0.6rem; }
+      .richy-launcher-icon { width: 52px; height: 52px; }
+      .richy-chat { width: calc(100vw - 1.5rem); height: 75vh; }
     }
 
     /* Richy Chatbot */
@@ -313,8 +325,8 @@
       80% { transform: translateX(0) rotate(0deg); }
     }
     @media (max-width: 640px) {
-      .richy-widget { bottom: 1rem; right: 1rem; }
-      .richy-chat { width: calc(100vw - 2rem); height: 70vh; }
+      .richy-widget { bottom: 0.75rem; right: 0.75rem; }
+      .richy-chat { width: calc(100vw - 1.5rem); height: 75vh; }
     }
   </style>
   <script type="application/ld+json">
@@ -472,6 +484,44 @@
     function renderDeals(deals) {
       const root = document.getElementById('deals-root');
       root.innerHTML = '';
+
+      if (deals.length === 0) {
+        root.innerHTML = '<div class="container" style="padding:3rem 1.25rem; text-align:center;"><h2>No matching deals</h2><p>Try a different search term or switch categories.</p></div>';
+        return;
+      }
+
+      // Deal of the Day (deterministic by date)
+      if (deals.length > 0) {
+        const today = new Date().toISOString().slice(0, 10);
+        const seed = today.split('-').reduce((a, b) => a + parseInt(b), 0);
+        const dealOfDay = deals[seed % deals.length];
+        const featured = document.createElement('section');
+        featured.className = 'category-section';
+        featured.style.background = '#fff8e6';
+        featured.innerHTML = `
+          <div class="container">
+            <div class="category-header">
+              <h2>⭐ Deal of the Day</h2>
+              <span class="count">Updated daily</span>
+            </div>
+            <div class="deals-grid">
+              <article class="deal-card" style="max-width:420px;">
+                <img src="${dealOfDay.image}" alt="${dealOfDay.title}" loading="lazy">
+                <div class="deal-body">
+                  <span class="deal-badge">${dealOfDay.badge || dealOfDay.category}</span>
+                  <h3>${dealOfDay.title}</h3>
+                  <p class="deal-subtitle">${dealOfDay.subtitle || ''}</p>
+                  <div class="deal-price">${dealOfDay.price}</div>
+                  <p class="deal-desc">${dealOfDay.description}</p>
+                  <a href="${dealOfDay.affiliateLink}" class="btn primary" target="_blank" rel="noopener">View Deal</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        `;
+        root.appendChild(featured);
+      }
+
       const groups = {};
       deals.forEach(d => {
         const cat = d.category || 'Other';
@@ -606,7 +656,37 @@
       chatInput.value = '';
       // Simple placeholder response
       setTimeout(() => {
-        addMessage("Thanks for your message! I'm still learning, but I'll do my best to help with travel questions.");
+        const lower = text.toLowerCase();
+        let reply = "";
+
+        // Search deals for matches
+        const matches = allDeals.filter(d =>
+          (d.title || '').toLowerCase().includes(lower) ||
+          (d.subtitle || '').toLowerCase().includes(lower) ||
+          (d.description || '').toLowerCase().includes(lower) ||
+          (d.category || '').toLowerCase().includes(lower)
+        );
+
+        if (matches.length > 0) {
+          const top = matches.slice(0, 2);
+          const list = top.map(d => `• ${d.title} (${d.price})`).join('\n');
+          reply = `I found some matching deals:\n${list}\n\nYou can see them in the sections above, or click View Deal on any card. Want me to help narrow it down further?`;
+        } else if (lower.includes('flight') || lower.includes('fly') || lower.includes('plane')) {
+          reply = "Looking for flights? Check the Flight Deals section, or tell me a destination (for example “flights to Cancun”) and I’ll look for matches.";
+        } else if (lower.includes('hotel') || lower.includes('stay') || lower.includes('resort')) {
+          reply = "For hotels, try the Hotels tab and search a city. What destination are you considering?";
+        } else if (lower.includes('esim') || lower.includes('sim') || lower.includes('data')) {
+          reply = "eSIM deals are available from Yesim and Airalo in the eSIM section. Are you looking for a specific country?";
+        } else if (lower.includes('car') || lower.includes('rental')) {
+          reply = "Car rental options are under Car Rental. Which city or airport do you need a car in?";
+        } else if (lower.includes('cruise')) {
+          reply = "Cruise deals are marked Coming Soon right now. In the meantime, would you like to look at Packages or Activities instead?";
+        } else if (lower.length < 3) {
+          reply = "Could you tell me a bit more? For example, a destination, type of trip (flights, hotel, eSIM), or budget?";
+        } else {
+          reply = "I’m not sure I understood that fully. Could you clarify what you’re looking for? A destination, flights, hotels, eSIM, or something else?";
+        }
+        addMessage(reply);
       }, 600);
     }
 
