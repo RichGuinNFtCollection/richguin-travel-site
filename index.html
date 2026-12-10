@@ -303,10 +303,11 @@
     }
 
     @keyframes pace {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      50% { transform: translateX(0); }
-      75% { transform: translateX(6px); }
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-10px) rotate(-3deg); }
+      40% { transform: translateX(0) rotate(0deg); }
+      60% { transform: translateX(10px) rotate(3deg); }
+      80% { transform: translateX(0) rotate(0deg); }
     }
     @media (max-width: 640px) {
       .richy-widget { bottom: 1rem; right: 1rem; }
