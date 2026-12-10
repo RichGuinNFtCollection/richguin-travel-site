@@ -3,78 +3,311 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RichGuin Travel | Daily Flight, Hotel & eSIM Deals | Save on Trips</title>
-  <meta name="description" content="Find the best travel deals on flights, hotels, eSIMs, activities, car rentals and more. Hand-picked offers updated daily from trusted partners. Book smarter with RichGuin.">
-  <meta name="keywords" content="travel deals, cheap flights, hotel deals, eSIM travel, car rental deals, empty leg flights, affiliate travel">
+  <title>RichGuin Travel | Daily Flight, Hotel & eSIM Deals</title>
+  <meta name="description" content="Search and book flights, hotels, eSIMs, activities, car rentals and more. Hand-picked daily deals from trusted travel partners.">
+  <meta name="keywords" content="travel deals, cheap flights, hotel deals, eSIM, car rental, empty leg flights, travel affiliate">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="RichGuin Travel | Daily Flight, Hotel & eSIM Deals">
-  <meta property="og:description" content="Hand-picked travel deals updated daily from trusted partners.">
+  <meta property="og:description" content="Search flights, hotels, eSIMs and more. Daily deals from trusted partners.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://richguin-travel-site.vercel.app">
   <link rel="canonical" href="https://richguin-travel-site.vercel.app">
   <link rel="stylesheet" href="styles.css">
   <style>
-    :root { --primary: #0a2540; --accent: #0a7a3e; --bg: #f8fafc; --text: #1e293b; }
+    :root {
+      --primary: #0a2540;
+      --primary-dark: #071a2e;
+      --accent: #0a7a3e;
+      --accent-hover: #086632;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; line-height: 1.5; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-    .site-header { background: var(--primary); color: #fff; padding: 1rem 0; position: sticky; top: 0; z-index: 10; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Header */
+    .site-header { background: var(--primary); color: #fff; padding: 0.85rem 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .header-inner { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 700; font-size: 1.25rem; color: #fff; text-decoration: none; }
-    nav a { color: #fff; text-decoration: none; margin-left: 1.25rem; font-size: 0.95rem; }
-    nav a:hover { opacity: 0.85; }
+    .logo { font-weight: 700; font-size: 1.3rem; color: #fff; text-decoration: none; letter-spacing: -0.02em; }
+    nav a { color: #e2e8f0; text-decoration: none; margin-left: 1.4rem; font-size: 0.95rem; font-weight: 500; }
+    nav a:hover { color: #fff; }
 
-    .hero { background: linear-gradient(135deg, #0a2540 0%, #1e3a5f 100%); color: #fff; padding: 4.5rem 0 3.5rem; text-align: center; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: 0 0 0.75rem; font-weight: 700; }
-    .hero-sub { font-size: 1.1rem; max-width: 640px; margin: 0 auto 1.75rem; opacity: 0.92; }
-    .search-box { background: #fff; border-radius: 12px; padding: 0.5rem; max-width: 560px; margin: 0 auto 1.5rem; display: flex; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
-    .search-box input { flex: 1; border: none; padding: 0.85rem 1rem; font-size: 1rem; border-radius: 8px; outline: none; }
-    .search-box button { background: var(--accent); color: #fff; border: none; padding: 0.85rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .search-box button:hover { background: #086632; }
-    .category-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
-    .category-pills button { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer; font-size: 0.9rem; }
-    .category-pills button.active, .category-pills button:hover { background: #fff; color: var(--primary); }
+    /* Hero + Search (Booking/Expedia style) */
+    .hero {
+      background: linear-gradient(160deg, #0a2540 0%, #123a5f 50%, #1a4a75 100%);
+      color: #fff;
+      padding: 3.5rem 0 4rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.85rem, 4.5vw, 2.6rem); margin: 0 0 0.6rem; font-weight: 700; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 1.05rem; max-width: 620px; margin: 0 auto 1.75rem; opacity: 0.9; }
 
-    section { padding: 3rem 0; }
-    h2 { font-size: 1.75rem; margin: 0 0 0.5rem; }
-    .section-sub { color: #64748b; margin: 0 0 2rem; }
+    .search-panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.25rem 1.25rem 1.1rem;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      text-align: left;
+    }
+    .search-tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .search-tabs button {
+      background: #f1f5f9;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .search-tabs button.active { background: var(--primary); color: #fff; }
+    .search-form { display: flex; gap: 0.6rem; }
+    .search-form input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-form input:focus { border-color: var(--primary); }
+    .search-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.6rem;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .search-form button:hover { background: var(--accent-hover); }
 
-    .carousel-container { position: relative; padding: 0 2.5rem; }
-    .carousel-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.75rem 0.25rem 1.25rem; scroll-padding: 0 0.25rem; }
-    .carousel-track::-webkit-scrollbar { display: none; }
-    .deal-card { min-width: 270px; max-width: 290px; flex: 0 0 270px; scroll-snap-align: start; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.07); border: 1px solid #e2e8f0; display: flex; flex-direction: column; }
-    .deal-card img { width: 100%; height: 180px; object-fit: cover; object-position: center; }
-    .deal-body { padding: 1rem 1.1rem 1.25rem; flex: 1; display: flex; flex-direction: column; }
-    .deal-badge { display: inline-block; background: var(--primary); color: #fff; font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 4px; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    .deal-card h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-    .deal-subtitle { color: #64748b; font-size: 0.85rem; margin: 0 0 0.5rem; }
-    .deal-price { color: var(--accent); font-weight: 700; font-size: 1.15rem; margin: 0.25rem 0 0.5rem; }
-    .deal-desc { font-size: 0.88rem; color: #475569; margin: 0 0 1rem; flex: 1; }
-    .btn { display: inline-block; padding: 0.65rem 1.1rem; border-radius: 8px; text-decoration: none; font-weight: 600; text-align: center; transition: all 0.15s; }
+    /* Category sections */
+    .category-section { padding: 2.75rem 0; }
+    .category-section:nth-child(odd) { background: var(--bg); }
+    .category-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem; }
+    .category-header h2 { margin: 0; font-size: 1.45rem; }
+    .category-header .count { color: var(--muted); font-size: 0.9rem; }
+
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .deal-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .deal-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .deal-card img { width: 100%; height: 170px; object-fit: cover; object-position: center; }
+    .deal-body { padding: 1rem 1.1rem 1.15rem; flex: 1; display: flex; flex-direction: column; }
+    .deal-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+    .deal-card h3 { margin: 0 0 0.15rem; font-size: 1.02rem; line-height: 1.3; }
+    .deal-subtitle { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.35rem; }
+    .deal-price { color: var(--accent); font-weight: 700; font-size: 1.12rem; margin: 0.15rem 0 0.4rem; }
+    .deal-desc { font-size: 0.84rem; color: #475569; margin: 0 0 0.85rem; flex: 1; }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
     .btn.primary { background: var(--primary); color: #fff; }
-    .btn.primary:hover { background: #081c30; }
-    .google-flights-link { display: block; margin-top: 0.65rem; font-size: 0.75rem; color: #64748b; text-decoration: none; }
+    .btn.primary:hover { background: var(--primary-dark); }
+    .google-flights-link {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      text-align: center;
+    }
     .google-flights-link:hover { text-decoration: underline; color: var(--primary); }
 
-    .carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border: 1px solid #e2e8f0; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.12); z-index: 2; display: flex; align-items: center; justify-content: center; }
-    .carousel-nav.prev { left: 0; }
-    .carousel-nav.next { right: 0; }
-    .carousel-nav:hover { background: var(--bg); }
+    /* Features / Trust */
+    .features { padding: 3rem 0; background: #fff; }
+    .features h2 { text-align: center; margin-bottom: 1.5rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .feature { background: var(--bg); padding: 1.4rem; border-radius: 12px; }
+    .feature h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
 
-    .features { background: var(--bg); }
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .feature { background: #fff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0; }
-    .feature h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-
-    .site-footer { background: var(--primary); color: #fff; padding: 2.5rem 0; font-size: 0.9rem; }
-    .footer-nav { margin-top: 1rem; }
-    .footer-nav a { color: #cbd5e1; margin-right: 1.25rem; text-decoration: none; }
+    /* Footer */
+    .site-footer { background: var(--primary); color: #cbd5e1; padding: 2.5rem 0; font-size: 0.9rem; }
+    .footer-nav { margin-top: 0.75rem; }
+    .footer-nav a { color: #94a3b8; margin-right: 1.25rem; text-decoration: none; }
     .footer-nav a:hover { color: #fff; }
 
     @media (max-width: 640px) {
-      .hero { padding: 3rem 0 2.5rem; }
-      nav a { margin-left: 0.75rem; font-size: 0.9rem; }
-      .carousel-nav { display: none; }
+      .hero { padding: 2.5rem 0 3rem; }
+      .search-form { flex-direction: column; }
+      .search-form button { width: 100%; }
+      nav a { margin-left: 0.8rem; font-size: 0.88rem; }
+      .deals-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Richy Chatbot */
+    .richy-widget {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      font-family: inherit;
+    }
+    .richy-launcher {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      padding: 0.75rem 1rem 0.75rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      min-width: 220px;
+      border: 1px solid var(--border);
+    }
+    .richy-launcher-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #fff;
+      animation: pace 6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .richy-launcher-text {
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .richy-launcher-text strong { display: block; color: var(--primary); }
+
+    .richy-chat {
+      display: none;
+      width: 340px;
+      max-width: calc(100vw - 2rem);
+      height: 480px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .richy-chat.open { display: flex; }
+    .richy-chat-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+    }
+    .richy-chat-header .close-btn {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .richy-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      background: #f8fafc;
+    }
+    .richy-message {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      align-items: flex-start;
+    }
+    .richy-message .avatar {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .richy-message .text {
+      background: #fff;
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      max-width: 80%;
+    }
+    .richy-input-area {
+      padding: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.4rem;
+    }
+    .richy-input-area input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .richy-input-area button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes pace {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(0); }
+      75% { transform: translateX(6px); }
+    }
+    @media (max-width: 640px) {
+      .richy-widget { bottom: 1rem; right: 1rem; }
+      .richy-chat { width: calc(100vw - 2rem); height: 70vh; }
     }
   </style>
   <script type="application/ld+json">
@@ -96,7 +329,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="logo">RichGuin Travel</a>
-      <nav aria-label="Main">
+      <nav aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="#deals">Deals</a>
         <a href="/affiliates.html">Affiliates</a>
@@ -108,38 +341,25 @@
   <main>
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <h1 id="hero-heading">Find Your Next Adventure for Less</h1>
-        <p class="hero-sub">Daily updated deals on flights, hotels, eSIMs, activities, car rentals & more from trusted partners.</p>
-        
-        <form class="search-box" action="https://www.google.com/travel/flights" method="get" target="_blank" rel="noopener">
-          <input type="text" name="q" placeholder="Where do you want to go?" aria-label="Search flights">
-          <button type="submit">Search Flights</button>
-        </form>
+        <h1 id="hero-heading">Find Your Next Trip for Less</h1>
+        <p class="hero-sub">Search flights, hotels, eSIMs, activities and more. Daily deals from trusted partners.</p>
 
-        <div class="category-pills" role="tablist" aria-label="Filter deals by category">
-          <button class="active" data-filter="all">All Deals</button>
-          <button data-filter="Flight">Flights</button>
-          <button data-filter="Hotel">Hotels</button>
-          <button data-filter="eSIM">eSIM</button>
-          <button data-filter="Activity">Activities</button>
-          <button data-filter="Car Rental">Car Rental</button>
-          <button data-filter="Empty Leg">Empty Legs</button>
+        <div class="search-panel">
+          <div class="search-tabs" role="tablist">
+            <button class="active" data-target="flights">Flights</button>
+            <button data-target="hotels">Hotels</button>
+            <button data-target="esim">eSIM</button>
+            <button data-target="activities">Activities</button>
+          </div>
+          <form class="search-form" id="search-form" action="https://www.google.com/travel/flights" method="get" target="_blank" rel="noopener">
+            <input type="text" name="q" id="search-input" placeholder="Where do you want to go?" aria-label="Search destination" required>
+            <button type="submit">Search</button>
+          </form>
         </div>
       </div>
     </section>
 
-    <section id="deals" aria-labelledby="deals-heading">
-      <div class="container">
-        <h2 id="deals-heading">Today's Best Deals</h2>
-        <p class="section-sub">Fresh options updated daily. Filter by category above.</p>
-        
-        <div class="carousel-container">
-          <button class="carousel-nav prev" aria-label="Previous deals">‹</button>
-          <div class="carousel-track" id="carousel-track"></div>
-          <button class="carousel-nav next" aria-label="Next deals">›</button>
-        </div>
-      </div>
-    </section>
+    <div id="deals-root"></div>
 
     <section class="features">
       <div class="container">
@@ -147,14 +367,14 @@
         <div class="features-grid">
           <div class="feature">
             <h3>Curated Daily Deals</h3>
-            <p>We surface the strongest offers from leading travel partners so you don’t have to hunt.</p>
+            <p>We surface the strongest offers from leading partners so you don’t have to hunt.</p>
           </div>
           <div class="feature">
             <h3>Ask Richy</h3>
-            <p>Your travel assistant powered by Grok — coming soon for personalized suggestions.</p>
+            <p>Your Grok-powered travel assistant — coming soon for personalized help.</p>
           </div>
           <div class="feature">
-            <h3>Transparent & Trusted</h3>
+            <h3>Transparent Partners</h3>
             <p>All recommendations are clearly disclosed. We earn when you book through our links.</p>
           </div>
         </div>
@@ -174,71 +394,178 @@
     </div>
   </footer>
 
+  <!-- Richy Chatbot -->
+  <div class="richy-widget">
+    <div class="richy-launcher" id="richy-launcher">
+      <div class="richy-launcher-icon">
+        <img src="/richguin-walking.png" alt="Richy" style="width:100%; height:100%; object-fit:contain; border-radius:50%;">
+      </div>
+      <div class="richy-launcher-text">
+        <strong>Richy</strong>
+        <span id="richy-launcher-msg">How can I help?</span>
+      </div>
+    </div>
+
+    <div class="richy-chat" id="richy-chat">
+      <div class="richy-chat-header">
+        <img src="/richguin-standing.png" alt="Richy" style="width:28px; height:28px; object-fit:contain; border-radius:50%;">
+        <span>Richy</span>
+        <button class="close-btn" id="richy-close" aria-label="Close chat">×</button>
+      </div>
+      <div class="richy-messages" id="richy-messages">
+        <div class="richy-message">
+          <div class="avatar"><img src="/richguin-standing.png" alt="Richy" style="width:100%; height:100%; object-fit:contain;"></div>
+          <div class="text">Hi! I'm Richy. How can I help you with your travel plans today?</div>
+        </div>
+      </div>
+      <div class="richy-input-area">
+        <input type="text" id="richy-input" placeholder="Ask me anything about travel..." aria-label="Type a message">
+        <button id="richy-send">Send</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let allDeals = [];
-    let currentFilter = 'all';
+    // Simple tab behavior for search (changes form action / placeholder)
+    const tabs = document.querySelectorAll('.search-tabs button');
+    const form = document.getElementById('search-form');
+    const input = document.getElementById('search-input');
+
+    const tabConfig = {
+      flights: { action: 'https://www.google.com/travel/flights', placeholder: 'Where do you want to fly?' },
+      hotels: { action: 'https://www.google.com/travel/hotels', placeholder: 'Where do you want to stay?' },
+      esim: { action: 'https://yesim.tpk.lv/Vk2XKgEX', placeholder: 'Search eSIM deals' },
+      activities: { action: 'https://tiqets.tpk.lv/Ow8qAah2', placeholder: 'Search activities & tours' }
+    };
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cfg = tabConfig[tab.dataset.target];
+        form.action = cfg.action;
+        input.placeholder = cfg.placeholder;
+      });
+    });
 
     async function loadDeals() {
       try {
         const res = await fetch('/deals.json');
-        if (!res.ok) throw new Error('Failed to load deals.json');
-        allDeals = await res.json();
-        renderDeals(allDeals);
+        if (!res.ok) throw new Error('Failed to load deals');
+        const deals = await res.json();
+
+        const groups = {};
+        deals.forEach(d => {
+          const cat = d.category || 'Other';
+          if (!groups[cat]) groups[cat] = [];
+          groups[cat].push(d);
+        });
+
+        const root = document.getElementById('deals-root');
+        const order = ['Flight', 'Hotel', 'eSIM', 'Activity', 'Car Rental', 'Package', 'Cruise', 'Empty Leg'];
+
+        order.forEach(cat => {
+          if (!groups[cat] || groups[cat].length === 0) return;
+          const section = document.createElement('section');
+          section.className = 'category-section';
+          section.id = cat.toLowerCase().replace(/\s+/g, '-');
+          section.innerHTML = `
+            <div class="container">
+              <div class="category-header">
+                <h2>${cat} Deals</h2>
+                <span class="count">${groups[cat].length} options</span>
+              </div>
+              <div class="deals-grid"></div>
+            </div>
+          `;
+          const grid = section.querySelector('.deals-grid');
+          groups[cat].forEach(deal => {
+            const card = document.createElement('article');
+            card.className = 'deal-card';
+            card.innerHTML = `
+              <img src="${deal.image}" alt="${deal.title}" loading="lazy">
+              <div class="deal-body">
+                <span class="deal-badge">${deal.badge || deal.category}</span>
+                <h3>${deal.title}</h3>
+                <p class="deal-subtitle">${deal.subtitle || ''}</p>
+                <div class="deal-price">${deal.price}</div>
+                <p class="deal-desc">${deal.description}</p>
+                <a href="${deal.affiliateLink}" class="btn primary" target="_blank" rel="noopener">View Deal</a>
+                ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          root.appendChild(section);
+        });
       } catch (e) {
-        console.error('Could not load deals', e);
-        document.getElementById('carousel-track').innerHTML = '<p style="padding:1rem; color:#64748b;">Deals are loading… please refresh in a moment.</p>';
+        console.error(e);
+        document.getElementById('deals-root').innerHTML = '<div class="container" style="padding:2rem;"><p>Deals are loading. Please refresh in a moment.</p></div>';
       }
     }
-
-    function renderDeals(deals) {
-      const track = document.getElementById('carousel-track');
-      track.innerHTML = '';
-      if (deals.length === 0) {
-        track.innerHTML = '<p style="padding:1rem; color:#64748b;">No deals in this category right now.</p>';
-        return;
-      }
-      deals.forEach(deal => {
-        const card = document.createElement('article');
-        card.className = 'deal-card';
-        card.innerHTML = `
-          <img src="${deal.image}" alt="${deal.title} - ${deal.category} deal" loading="lazy">
-          <div class="deal-body">
-            <span class="deal-badge">${deal.badge || deal.category}</span>
-            <h3>${deal.title}</h3>
-            <p class="deal-subtitle">${deal.subtitle || ''}</p>
-            <div class="deal-price">${deal.price}</div>
-            <p class="deal-desc">${deal.description}</p>
-            <a href="${deal.affiliateLink}" class="btn primary" target="_blank" rel="noopener">Check Availability</a>
-            ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
-          </div>
-        `;
-        track.appendChild(card);
-      });
-    }
-
-    function filterDeals(category) {
-      currentFilter = category;
-      document.querySelectorAll('.category-pills button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === category);
-      });
-      const filtered = category === 'all' ? allDeals : allDeals.filter(d => d.category === category);
-      renderDeals(filtered);
-    }
-
-    document.querySelectorAll('.category-pills button').forEach(btn => {
-      btn.addEventListener('click', () => filterDeals(btn.dataset.filter));
-    });
-
-    // Simple scroll arrows
-    const track = document.getElementById('carousel-track');
-    document.querySelector('.prev').addEventListener('click', () => {
-      track.scrollBy({ left: -320, behavior: 'smooth' });
-    });
-    document.querySelector('.next').addEventListener('click', () => {
-      track.scrollBy({ left: 320, behavior: 'smooth' });
-    });
-
     loadDeals();
+
+    // Richy launcher messages + open/close chat
+    const launcher = document.getElementById('richy-launcher');
+    const chat = document.getElementById('richy-chat');
+    const closeBtn = document.getElementById('richy-close');
+    const launcherMsg = document.getElementById('richy-launcher-msg');
+    const messagesEl = document.getElementById('richy-messages');
+    const input = document.getElementById('richy-input');
+    const sendBtn = document.getElementById('richy-send');
+
+    const launcherMessages = [
+      "How can I help?",
+      "Let me know if I can help",
+      "I am very good at this. Let me help"
+    ];
+    let msgIdx = 0;
+
+    function cycleLauncherMsg() {
+      launcherMsg.textContent = launcherMessages[msgIdx];
+      msgIdx = (msgIdx + 1) % launcherMessages.length;
+    }
+    setInterval(cycleLauncherMsg, 5000);
+    cycleLauncherMsg();
+
+    launcher.addEventListener('click', () => {
+      launcher.style.display = 'none';
+      chat.classList.add('open');
+      input.focus();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      chat.classList.remove('open');
+      launcher.style.display = 'flex';
+    });
+
+    function addMessage(text, isUser = false) {
+      const div = document.createElement('div');
+      div.className = 'richy-message';
+      if (isUser) {
+        div.innerHTML = `<div class="text" style="margin-left:auto; background:#e0f2fe;">${text}</div>`;
+      } else {
+        div.innerHTML = `<div class="avatar"><img src="/richguin-standing.png" alt="Richy" style="width:100%; height:100%; object-fit:contain;"></div><div class="text">${text}</div>`;
+      }
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function handleSend() {
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, true);
+      input.value = '';
+      // Simple placeholder response
+      setTimeout(() => {
+        addMessage("Thanks for your message! I'm still learning, but I'll do my best to help with travel questions.");
+      }, 600);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleSend();
+    });
   </script>
 </body>
 </html>
