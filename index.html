@@ -194,17 +194,18 @@
       border: 1px solid var(--border);
     }
     .richy-launcher-icon {
-      width: 48px;
-      height: 48px;
-      background: var(--primary);
-      border-radius: 50%;
+      width: 64px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
-      color: #fff;
       animation: pace 6s ease-in-out infinite;
       flex-shrink: 0;
+    }
+    .richy-launcher-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     .richy-launcher-text {
       font-size: 0.85rem;
@@ -257,15 +258,17 @@
       align-items: flex-start;
     }
     .richy-message .avatar {
-      width: 32px;
-      height: 32px;
-      background: var(--primary);
-      border-radius: 50%;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
       flex-shrink: 0;
+    }
+    .richy-message .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     .richy-message .text {
       background: #fff;
@@ -398,7 +401,7 @@
   <div class="richy-widget">
     <div class="richy-launcher" id="richy-launcher">
       <div class="richy-launcher-icon">
-        <img src="/richguin-walking.png" alt="Richy" style="width:100%; height:100%; object-fit:contain; border-radius:50%;">
+        <img src="/richguin-walking.png" alt="Richy">
       </div>
       <div class="richy-launcher-text">
         <strong>Richy</strong>
@@ -408,7 +411,7 @@
 
     <div class="richy-chat" id="richy-chat">
       <div class="richy-chat-header">
-        <img src="/richguin-standing.png" alt="Richy" style="width:28px; height:28px; object-fit:contain; border-radius:50%;">
+        <img src="/richguin-standing.png" alt="Richy" style="width:32px; height:32px; object-fit:contain;">
         <span>Richy</span>
         <button class="close-btn" id="richy-close" aria-label="Close chat">×</button>
       </div>
@@ -429,7 +432,7 @@
     // Simple tab behavior for search (changes form action / placeholder)
     const tabs = document.querySelectorAll('.search-tabs button');
     const form = document.getElementById('search-form');
-    const input = document.getElementById('search-input');
+    const searchInput = document.getElementById('search-input');
 
     const tabConfig = {
       flights: { action: 'https://www.google.com/travel/flights', placeholder: 'Where do you want to fly?' },
@@ -444,7 +447,7 @@
         tab.classList.add('active');
         const cfg = tabConfig[tab.dataset.target];
         form.action = cfg.action;
-        input.placeholder = cfg.placeholder;
+        searchInput.placeholder = cfg.placeholder;
       });
     });
 
@@ -511,7 +514,7 @@
     const closeBtn = document.getElementById('richy-close');
     const launcherMsg = document.getElementById('richy-launcher-msg');
     const messagesEl = document.getElementById('richy-messages');
-    const input = document.getElementById('richy-input');
+    const chatInput = document.getElementById('richy-input');
     const sendBtn = document.getElementById('richy-send');
 
     const launcherMessages = [
@@ -531,7 +534,7 @@
     launcher.addEventListener('click', () => {
       launcher.style.display = 'none';
       chat.classList.add('open');
-      input.focus();
+      chatInput.focus();
     });
 
     closeBtn.addEventListener('click', () => {
@@ -545,17 +548,17 @@
       if (isUser) {
         div.innerHTML = `<div class="text" style="margin-left:auto; background:#e0f2fe;">${text}</div>`;
       } else {
-        div.innerHTML = `<div class="avatar"><img src="/richguin-standing.png" alt="Richy" style="width:100%; height:100%; object-fit:contain;"></div><div class="text">${text}</div>`;
+        div.innerHTML = `<div class="avatar"><img src="/richguin-standing.png" alt="Richy"></div><div class="text">${text}</div>`;
       }
       messagesEl.appendChild(div);
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     function handleSend() {
-      const text = input.value.trim();
+      const text = chatInput.value.trim();
       if (!text) return;
       addMessage(text, true);
-      input.value = '';
+      chatInput.value = '';
       // Simple placeholder response
       setTimeout(() => {
         addMessage("Thanks for your message! I'm still learning, but I'll do my best to help with travel questions.");
@@ -563,7 +566,7 @@
     }
 
     sendBtn.addEventListener('click', handleSend);
-    input.addEventListener('keypress', (e) => {
+    chatInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') handleSend();
     });
   </script>
