@@ -32,7 +32,8 @@
     /* Header */
     .site-header { background: var(--primary); color: #fff; padding: 0.85rem 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .header-inner { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 700; font-size: 1.3rem; color: #fff; text-decoration: none; letter-spacing: -0.02em; }
+    .logo { font-weight: 700; font-size: 1.3rem; color: #fff; text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 0.6rem; }
+    .logo .motto { font-weight: 500; font-size: 0.85rem; color: #d4af37; letter-spacing: 0; }
     nav a { color: #e2e8f0; text-decoration: none; margin-left: 1.4rem; font-size: 0.95rem; font-weight: 500; }
     nav a:hover { color: #fff; }
 
@@ -332,7 +333,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="logo">RichGuin Travel</a>
+      <a href="/" class="logo">RichGuin Travel <span class="motto">Save money travel better</span></a>
       <nav aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="#deals">Deals</a>
