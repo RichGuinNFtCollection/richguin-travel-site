@@ -6,6 +6,64 @@
   <title>RichGuin Travel | Premium Deals & Adventures</title>
   <meta name="description" content="Discover exclusive travel deals, curated destinations, and smart booking tools from RichGuin. Find your next adventure with trusted partners.">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .carousel-wrapper {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 1.25rem;
+      transition: transform 0.4s ease;
+      padding: 0.5rem 0;
+    }
+    .deal-slide {
+      min-width: 300px;
+      flex: 0 0 300px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border: 1px solid #eee;
+    }
+    .deal-slide img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .deal-slide-content {
+      padding: 1rem 1.1rem 1.25rem;
+    }
+    .deal-category {
+      display: inline-block;
+      background: #c9a227;
+      color: #0a2540;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .carousel-nav button {
+      background: #0a2540;
+      color: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .carousel-nav button:hover { opacity: 0.85; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -25,22 +83,25 @@
       <div class="container">
         <h1>Travel Smarter with RichGuin</h1>
         <p class="hero-sub">Hand-picked deals, expert guidance, and seamless booking — powered by trusted partners.</p>
-        <a href="#deals" class="btn primary">View Today's Deal</a>
+        <a href="#deals" class="btn primary">View Today's Deals</a>
       </div>
     </section>
 
     <section id="deals" class="deal-of-day">
       <div class="container">
-        <h2>Deal of the Day</h2>
-        <div class="deal-card">
-          <div class="deal-badge">Today Only</div>
-          <h3>Placeholder: Caribbean Escape</h3>
-          <p class="deal-details">7 nights • Flights + Hotel • From $899 per person</p>
-          <p class="deal-desc">Limited-time package with premium resorts and flexible dates. Updated daily.</p>
-          <a href="#" class="btn primary" data-affiliate="true">Check Availability</a>
-          <p class="deal-note">Share this deal → <button class="share-btn" onclick="alert('Share feature coming soon')">Share</button></p>
+        <h2>Today's Deals</h2>
+        <p style="text-align:center; color:#666; margin-bottom:1.5rem;">7 fresh deals • Updates daily</p>
+
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slides inserted by JS -->
+          </div>
         </div>
-        <!-- Future: dynamic content loaded from API / JSON -->
+
+        <div class="carousel-nav">
+          <button id="prev-btn" aria-label="Previous">‹</button>
+          <button id="next-btn" aria-label="Next">›</button>
+        </div>
       </div>
     </section>
 
@@ -84,5 +145,51 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    let currentIndex = 0;
+    let deals = [];
+
+    async function loadDeals() {
+      try {
+        const res = await fetch('deals.json');
+        deals = await res.json();
+        renderCarousel();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('carousel-track').innerHTML = '<p style="text-align:center;">Deals temporarily unavailable</p>';
+      }
+    }
+
+    function renderCarousel() {
+      const track = document.getElementById('carousel-track');
+      track.innerHTML = deals.map(deal => `
+        <div class="deal-slide">
+          ${deal.image ? `<img src="${deal.image}" alt="${deal.title}">` : ''}
+          <div class="deal-slide-content">
+            <span class="deal-category">${deal.category || deal.badge || 'Deal'}</span>
+            <h3 style="margin:0.3rem 0 0.4rem; font-size:1.1rem;">${deal.title}</h3>
+            <p style="color:#666; font-size:0.9rem; margin:0.2rem 0;">${deal.subtitle || ''}</p>
+            <p style="font-weight:700; color:#c9a227; margin:0.4rem 0;">${deal.price || ''}</p>
+            <p style="font-size:0.85rem; color:#444; margin:0.5rem 0 0.8rem;">${deal.description || ''}</p>
+            <a href="${deal.affiliateLink || '#'}" class="btn primary" target="_blank" rel="noopener sponsored" style="font-size:0.9rem; padding:0.5rem 1rem;">View Deal</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveCarousel(dir) {
+      const track = document.getElementById('carousel-track');
+      const slideWidth = 300 + 20; // width + gap
+      const maxIndex = Math.max(0, deals.length - 3);
+      currentIndex = Math.min(maxIndex, Math.max(0, currentIndex + dir));
+      track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => moveCarousel(-1));
+    document.getElementById('next-btn').addEventListener('click', () => moveCarousel(1));
+
+    loadDeals();
+  </script>
 </body>
 </html>
