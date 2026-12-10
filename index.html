@@ -368,8 +368,8 @@
             <button data-target="esim">eSIM</button>
             <button data-target="activities">Activities</button>
           </div>
-          <form class="search-form" id="search-form" action="https://www.google.com/travel/flights" method="get" target="_blank" rel="noopener">
-            <input type="text" name="q" id="search-input" placeholder="Where do you want to go?" aria-label="Search destination" required>
+          <form class="search-form" id="search-form" onsubmit="return false;">
+            <input type="text" name="q" id="search-input" placeholder="Where do you want to go?" aria-label="Search destination">
             <button type="submit">Search</button>
           </form>
         </div>
@@ -443,84 +443,115 @@
   </div>
 
   <script>
-    // Simple tab behavior for search (changes form action / placeholder)
+    // Tab behavior: update placeholder and filter deals
     const tabs = document.querySelectorAll('.search-tabs button');
-    const form = document.getElementById('search-form');
     const searchInput = document.getElementById('search-input');
 
     const tabConfig = {
-      flights: { action: 'https://www.google.com/travel/flights', placeholder: 'Where do you want to fly?' },
-      hotels: { action: 'https://www.google.com/travel/hotels', placeholder: 'Where do you want to stay?' },
-      esim: { action: 'https://yesim.tpk.lv/Vk2XKgEX', placeholder: 'Search eSIM deals' },
-      activities: { action: 'https://tiqets.tpk.lv/Ow8qAah2', placeholder: 'Search activities & tours' }
+      flights: { placeholder: 'Where do you want to fly?' },
+      hotels: { placeholder: 'Where do you want to stay?' },
+      esim: { placeholder: 'Search eSIM deals' },
+      activities: { placeholder: 'Search activities & tours' }
     };
+
+    let allDeals = [];
+    let currentCategory = 'all';
+
+    async function loadDeals() {
+      try {
+        const res = await fetch('/deals.json');
+        if (!res.ok) throw new Error('Failed to load deals');
+        allDeals = await res.json();
+        renderDeals(allDeals);
+      } catch (e) {
+        console.error(e);
+        document.getElementById('deals-root').innerHTML = '<div class="container" style="padding:2rem;"><p>Deals are loading. Please refresh in a moment.</p></div>';
+      }
+    }
+
+    function renderDeals(deals) {
+      const root = document.getElementById('deals-root');
+      root.innerHTML = '';
+      const groups = {};
+      deals.forEach(d => {
+        const cat = d.category || 'Other';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(d);
+      });
+
+      const order = ['Flight', 'Hotel', 'eSIM', 'Activity', 'Car Rental', 'Package', 'Cruise', 'Empty Leg'];
+      order.forEach(cat => {
+        if (!groups[cat] || groups[cat].length === 0) return;
+        const section = document.createElement('section');
+        section.className = 'category-section';
+        section.id = cat.toLowerCase().replace(/\s+/g, '-');
+        section.innerHTML = `
+          <div class="container">
+            <div class="category-header">
+              <h2>${cat} Deals</h2>
+              <span class="count">${groups[cat].length} options</span>
+            </div>
+            <div class="deals-grid"></div>
+          </div>
+        `;
+        const grid = section.querySelector('.deals-grid');
+        groups[cat].forEach(deal => {
+          const card = document.createElement('article');
+          card.className = 'deal-card';
+          card.innerHTML = `
+            <img src="${deal.image}" alt="${deal.title}" loading="lazy">
+            <div class="deal-body">
+              <span class="deal-badge">${deal.badge || deal.category}</span>
+              <h3>${deal.title}</h3>
+              <p class="deal-subtitle">${deal.subtitle || ''}</p>
+              <div class="deal-price">${deal.price}</div>
+              <p class="deal-desc">${deal.description}</p>
+              <a href="${deal.affiliateLink}" class="btn primary" target="_blank" rel="noopener">View Deal</a>
+              ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        root.appendChild(section);
+      });
+    }
+
+    function filterDeals() {
+      const query = searchInput.value.trim().toLowerCase();
+      const activeTab = document.querySelector('.search-tabs button.active')?.dataset.target || 'flights';
+
+      let filtered = allDeals;
+      if (activeTab === 'flights') filtered = filtered.filter(d => d.category === 'Flight');
+      else if (activeTab === 'hotels') filtered = filtered.filter(d => d.category === 'Hotel');
+      else if (activeTab === 'esim') filtered = filtered.filter(d => d.category === 'eSIM');
+      else if (activeTab === 'activities') filtered = filtered.filter(d => d.category === 'Activity');
+
+      if (query) {
+        filtered = filtered.filter(d =>
+          (d.title || '').toLowerCase().includes(query) ||
+          (d.subtitle || '').toLowerCase().includes(query) ||
+          (d.description || '').toLowerCase().includes(query) ||
+          (d.category || '').toLowerCase().includes(query)
+        );
+      }
+      renderDeals(filtered);
+    }
 
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         const cfg = tabConfig[tab.dataset.target];
-        form.action = cfg.action;
         searchInput.placeholder = cfg.placeholder;
+        filterDeals();
       });
     });
 
-    async function loadDeals() {
-      try {
-        const res = await fetch('/deals.json');
-        if (!res.ok) throw new Error('Failed to load deals');
-        const deals = await res.json();
-
-        const groups = {};
-        deals.forEach(d => {
-          const cat = d.category || 'Other';
-          if (!groups[cat]) groups[cat] = [];
-          groups[cat].push(d);
-        });
-
-        const root = document.getElementById('deals-root');
-        const order = ['Flight', 'Hotel', 'eSIM', 'Activity', 'Car Rental', 'Package', 'Cruise', 'Empty Leg'];
-
-        order.forEach(cat => {
-          if (!groups[cat] || groups[cat].length === 0) return;
-          const section = document.createElement('section');
-          section.className = 'category-section';
-          section.id = cat.toLowerCase().replace(/\s+/g, '-');
-          section.innerHTML = `
-            <div class="container">
-              <div class="category-header">
-                <h2>${cat} Deals</h2>
-                <span class="count">${groups[cat].length} options</span>
-              </div>
-              <div class="deals-grid"></div>
-            </div>
-          `;
-          const grid = section.querySelector('.deals-grid');
-          groups[cat].forEach(deal => {
-            const card = document.createElement('article');
-            card.className = 'deal-card';
-            card.innerHTML = `
-              <img src="${deal.image}" alt="${deal.title}" loading="lazy">
-              <div class="deal-body">
-                <span class="deal-badge">${deal.badge || deal.category}</span>
-                <h3>${deal.title}</h3>
-                <p class="deal-subtitle">${deal.subtitle || ''}</p>
-                <div class="deal-price">${deal.price}</div>
-                <p class="deal-desc">${deal.description}</p>
-                <a href="${deal.affiliateLink}" class="btn primary" target="_blank" rel="noopener">View Deal</a>
-                ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
-              </div>
-            `;
-            grid.appendChild(card);
-          });
-          root.appendChild(section);
-        });
-      } catch (e) {
-        console.error(e);
-        document.getElementById('deals-root').innerHTML = '<div class="container" style="padding:2rem;"><p>Deals are loading. Please refresh in a moment.</p></div>';
-      }
-    }
-    loadDeals();
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterDeals();
+    });
+    searchInput.addEventListener('input', filterDeals);
 
     // Richy launcher messages + open/close chat
     const launcher = document.getElementById('richy-launcher');
