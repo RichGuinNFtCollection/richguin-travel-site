@@ -260,6 +260,41 @@
     .feature { background: var(--bg); padding: 1.4rem; border-radius: 12px; }
     .feature h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
 
+    /* Cookie banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0a2540;
+      color: #fff;
+      padding: 1rem 1.25rem;
+      z-index: 300;
+      display: none;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.15);
+    }
+    .cookie-banner.show { display: block; }
+    .cookie-banner .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    .cookie-banner p { margin: 0; font-size: 0.9rem; flex: 1; min-width: 240px; }
+    .cookie-banner a { color: #d4af37; }
+    .cookie-actions { display: flex; gap: 0.5rem; }
+    .cookie-actions button {
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .cookie-accept { background: #0a7a3e; color: #fff; }
+    .cookie-reject { background: transparent; color: #fff; border: 1px solid #64748b !important; }
+
     /* Footer */
     .site-footer { background: var(--primary); color: #cbd5e1; padding: 2.5rem 0; font-size: 0.9rem; }
     .footer-nav { margin-top: 0.75rem; }
@@ -524,6 +559,17 @@
       </nav>
     </div>
   </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent">
+    <div class="container">
+      <p>We use cookies for site function and affiliate tracking. By clicking Accept, you agree to our use of cookies. See our <a href="/privacy.html">Privacy Policy</a> for details. You can reject non-essential cookies.</p>
+      <div class="cookie-actions">
+        <button class="cookie-reject" id="cookie-reject">Reject</button>
+        <button class="cookie-accept" id="cookie-accept">Accept</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Richy Chatbot -->
   <div class="richy-widget">
