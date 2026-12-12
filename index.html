@@ -194,18 +194,26 @@
       background: none;
       border: none;
       cursor: pointer;
-      padding: 0.25rem;
-      color: var(--muted);
-      font-size: 1.1rem;
+      padding: 0.2rem;
       display: flex;
       align-items: center;
       gap: 0.3rem;
     }
-    .share-btn:hover { color: var(--primary); }
+    .share-btn svg {
+      width: 28px;
+      height: 28px;
+      stroke: #e11d48;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .share-btn:hover svg { stroke: #be123c; }
     .share-btn .share-label {
       font-size: 0.75rem;
       opacity: 0;
       transition: opacity 0.15s;
+      color: var(--text);
     }
     .share-btn:hover .share-label { opacity: 1; }
     .share-menu {
@@ -616,7 +624,10 @@
               ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
               <div class="deal-share">
                 <button class="share-btn" onclick="toggleShare(this)" aria-label="Share">
-                  <span style="font-size:1.2rem;">↗</span>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 16c2-6 6-8 10-6" stroke-width="2.8"/>
+                    <path d="M14 8l4 2-2 4" stroke-width="2.8" fill="#e11d48"/>
+                  </svg>
                   <span class="share-label">Share</span>
                 </button>
                 <div class="share-menu">
@@ -673,7 +684,10 @@
               ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
               <div class="deal-share">
                 <button class="share-btn" onclick="toggleShare(this)" aria-label="Share">
-                  <span style="font-size:1.2rem;">↗</span>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 16c2-6 6-8 10-6" stroke-width="2.8"/>
+                    <path d="M14 8l4 2-2 4" stroke-width="2.8" fill="#e11d48"/>
+                  </svg>
                   <span class="share-label">Share</span>
                 </button>
                 <div class="share-menu">
