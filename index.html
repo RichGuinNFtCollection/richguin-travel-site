@@ -624,7 +624,7 @@
                   <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">Facebook</a>
                   <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(deal.title)}&url=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">X</a>
                   <a href="https://t.me/share/url?url=${encodeURIComponent(deal.affiliateLink)}&text=${encodeURIComponent(deal.title)}" target="_blank" rel="noopener">Telegram</a>
-                  <a href="#" onclick="event.preventDefault(); navigator.clipboard.writeText('${deal.affiliateLink}'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Link', 1500);">Copy Link</a>
+                  <a href="#" class="copy-link" data-link="${deal.affiliateLink}">Copy Link</a>
                 </div>
               </div>
             </div>
@@ -681,7 +681,7 @@
                   <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">Facebook</a>
                   <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(deal.title)}&url=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">X</a>
                   <a href="https://t.me/share/url?url=${encodeURIComponent(deal.affiliateLink)}&text=${encodeURIComponent(deal.title)}" target="_blank" rel="noopener">Telegram</a>
-                  <a href="#" onclick="event.preventDefault(); navigator.clipboard.writeText('${deal.affiliateLink}'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Link', 1500);">Copy Link</a>
+                  <a href="#" class="copy-link" data-link="${deal.affiliateLink}">Copy Link</a>
                 </div>
               </div>
             </div>
@@ -829,9 +829,20 @@
       });
       menu.classList.toggle('open');
     }
+
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.deal-share')) {
         document.querySelectorAll('.share-menu.open').forEach(m => m.classList.remove('open'));
+      }
+      const copyLink = e.target.closest('.copy-link');
+      if (copyLink) {
+        e.preventDefault();
+        const link = copyLink.getAttribute('data-link');
+        navigator.clipboard.writeText(link).then(() => {
+          const original = copyLink.textContent;
+          copyLink.textContent = 'Copied!';
+          setTimeout(() => { copyLink.textContent = original; }, 1500);
+        });
       }
     });
 
