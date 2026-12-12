@@ -185,7 +185,52 @@
       text-decoration: none;
       text-align: center;
     }
-    .google-flights-link:hover { text-decoration: underline; color: var(--primary); }
+    .deal-share {
+      position: relative;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    .share-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .share-btn:hover { color: var(--primary); }
+    .share-btn .share-label {
+      font-size: 0.75rem;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .share-btn:hover .share-label { opacity: 1; }
+    .share-menu {
+      display: none;
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 0.4rem;
+      z-index: 10;
+      min-width: 140px;
+    }
+    .share-menu.open { display: block; }
+    .share-menu a {
+      display: block;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .share-menu a:hover { background: var(--bg); }
 
     /* Features / Trust */
     .features { padding: 3rem 0; background: #fff; }
@@ -569,6 +614,19 @@
               <p class="deal-desc">${deal.description}</p>
               <a href="${deal.affiliateLink}" class="btn primary" target="_blank" rel="noopener">View Deal</a>
               ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
+              <div class="deal-share">
+                <button class="share-btn" onclick="toggleShare(this)" aria-label="Share">
+                  <span style="font-size:1.2rem;">↗</span>
+                  <span class="share-label">Share</span>
+                </button>
+                <div class="share-menu">
+                  <a href="https://wa.me/?text=${encodeURIComponent(deal.title + ' - ' + deal.affiliateLink)}" target="_blank" rel="noopener">WhatsApp</a>
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">Facebook</a>
+                  <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(deal.title)}&url=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">X</a>
+                  <a href="https://t.me/share/url?url=${encodeURIComponent(deal.affiliateLink)}&text=${encodeURIComponent(deal.title)}" target="_blank" rel="noopener">Telegram</a>
+                  <a href="#" onclick="event.preventDefault(); navigator.clipboard.writeText('${deal.affiliateLink}'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Link', 1500);">Copy Link</a>
+                </div>
+              </div>
             </div>
           `;
           featuredGrid.appendChild(card);
@@ -613,6 +671,19 @@
               <p class="deal-desc">${deal.description}</p>
               <a href="${deal.affiliateLink}" class="btn primary" target="_blank" rel="noopener">View Deal</a>
               ${deal.googleFlightsLink ? `<a href="${deal.googleFlightsLink}" class="google-flights-link" target="_blank" rel="noopener">Compare on Google Flights</a>` : ''}
+              <div class="deal-share">
+                <button class="share-btn" onclick="toggleShare(this)" aria-label="Share">
+                  <span style="font-size:1.2rem;">↗</span>
+                  <span class="share-label">Share</span>
+                </button>
+                <div class="share-menu">
+                  <a href="https://wa.me/?text=${encodeURIComponent(deal.title + ' - ' + deal.affiliateLink)}" target="_blank" rel="noopener">WhatsApp</a>
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">Facebook</a>
+                  <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(deal.title)}&url=${encodeURIComponent(deal.affiliateLink)}" target="_blank" rel="noopener">X</a>
+                  <a href="https://t.me/share/url?url=${encodeURIComponent(deal.affiliateLink)}&text=${encodeURIComponent(deal.title)}" target="_blank" rel="noopener">Telegram</a>
+                  <a href="#" onclick="event.preventDefault(); navigator.clipboard.writeText('${deal.affiliateLink}'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Link', 1500);">Copy Link</a>
+                </div>
+              </div>
             </div>
           `;
           grid.appendChild(card);
@@ -750,8 +821,26 @@
       if (e.key === 'Enter') handleSend();
     });
 
+    // Share button toggle
+    function toggleShare(btn) {
+      const menu = btn.nextElementSibling;
+      document.querySelectorAll('.share-menu.open').forEach(m => {
+        if (m !== menu) m.classList.remove('open');
+      });
+      menu.classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.deal-share')) {
+        document.querySelectorAll('.share-menu.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
     // Load deals and set last-updated date
     loadDeals();
+    const lastUpdatedEl = document.getElementById('last-updated');
+    if (lastUpdatedEl) {
+      lastUpdatedEl.textContent = new Date().toLocaleDateString();
+    }
     const lastUpdatedEl = document.getElementById('last-updated');
     if (lastUpdatedEl) {
       lastUpdatedEl.textContent = new Date().toLocaleDateString();
